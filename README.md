@@ -3,6 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](https://nodejs.org/)
 [![MCP Dual-Mode](https://img.shields.io/badge/MCP-Stdio%20%2B%20Streamable%20HTTP-6b46c1.svg)](https://modelcontextprotocol.io/)
+[![npm version](https://img.shields.io/npm/v/@myhandreading/palmistry-mcp.svg)](https://www.npmjs.com/package/@myhandreading/palmistry-mcp)
+[![Glama MCP Server](https://glama.ai/mcp/servers/myhandreading/palmistry-mcp/badges/score.svg)](https://glama.ai/mcp/servers/myhandreading/palmistry-mcp)
 
 An open-source, zero-compute, zero-upload **Palmistry (Chiromancy) MCP Server + Agent Skills** package from [MyHandReading](https://myhandreading.com). It gives Claude, Cursor, Claude Code, ChatGPT, and Gemini a deterministic structured palmistry knowledge engine for hand shapes, major and minor palm lines, mounts, rare marks, and compatibility—paired with our browser-based [AI Palm Reading Scanner](https://myhandreading.com/ai-palm-reading-scanner/).
 
