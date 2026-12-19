@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.myhandreading/palmistry-mcp",
+  "title": "MyHandReading Palmistry MCP",
+  "description": "Zero-compute, zero-upload Palmistry (Chiromancy) MCP server & Agent Skills for hand shape classification, major palm lines analysis, palm mounts lookup, and compatibility.",
+  "websiteUrl": "https://myhandreading.com/ai-palm-reading-scanner/",
+  "repository": {
+    "url": "https://github.com/myhandreading/palmistry-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@myhandreading/palmistry-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.myhandreading.com/mcp"
+    }
+  ]
+}
