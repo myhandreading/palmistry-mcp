@@ -1,13 +1,20 @@
 {
   "name": "@myhandreading/palmistry-mcp",
+  "mcpName": "io.github.myhandreading/palmistry-mcp",
   "version": "0.1.0",
   "description": "MCP server and Agent Skills for Palmistry (Chiromancy): hand shape classification, major palm lines analysis, palm mounts lookup, and compatibility.",
   "type": "module",
   "homepage": "https://myhandreading.com/ai-palm-reading-scanner/",
-  "repository": "github:myhandreading/palmistry-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myhandreading/palmistry-mcp.git"
+  },
   "bugs": "https://github.com/myhandreading/palmistry-mcp/issues",
   "author": "MyHandReading <hi@myhandreading.com> (https://myhandreading.com)",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "dist/index.js",
   "bin": {
     "palmistry-mcp": "dist/index.js"
