@@ -6,6 +6,98 @@ import {
   SERVER_NAME,
   SERVER_VERSION,
 } from "./server.js";
+import { MYHANDREADING_URLS } from "./knowledge/links.js";
+
+const PUBLIC_BASE_URL = "https://mcp.myhandreading.com";
+const REPOSITORY_URL = "https://github.com/myhandreading/palmistry-mcp";
+const WEBSITE_URL = MYHANDREADING_URLS.home;
+const HOMEPAGE_URL = MYHANDREADING_URLS.scanner;
+
+const TOOL_CATALOG = [
+  {
+    name: "classify_hand_shape",
+    title: "Classify Hand Shape",
+    description:
+      "Classify a hand into its traditional palmistry element archetype (Earth, Fire, Air/Metal, Water, or East Asian Wood) from observed palm shape and relative finger length.",
+  },
+  {
+    name: "analyze_palm_lines",
+    title: "Analyze Palm Lines",
+    description:
+      "Generate a structured, non-superstitious palmistry reading from observed Life, Heart, Head, Fate/Money, Sun, Marriage lines, and special marks.",
+  },
+  {
+    name: "lookup_palm_feature",
+    title: "Lookup Palm Feature",
+    description:
+      "Look up anatomical location, identification tips, variations, myth clarifications, and illustrated guide URLs for palm lines, mounts, rare marks, and hand rules.",
+  },
+  {
+    name: "palm_compatibility",
+    title: "Palm Compatibility",
+    description:
+      "Compare two people's hand shape elements, Heart Line emotional expression, and Head Line thinking styles for synergy and communication tips.",
+  },
+] as const;
+
+function buildDiscoveryPayload() {
+  return {
+    name: SERVER_NAME,
+    version: SERVER_VERSION,
+    description:
+      "Free Palmistry & Palm Reading MCP Server + Agent Skills for hand shapes, major palm lines, mounts, rare marks, and compatibility by MyHandReading.",
+    transport: "streamable-http",
+    mcpEndpoint: `${PUBLIC_BASE_URL}/mcp`,
+    healthEndpoint: `${PUBLIC_BASE_URL}/health`,
+    serverCard: `${PUBLIC_BASE_URL}/.well-known/mcp/server-card.json`,
+    authentication: "none",
+    npmPackage: SERVER_NAME,
+    repository: REPOSITORY_URL,
+    website: WEBSITE_URL,
+    homepage: HOMEPAGE_URL,
+    tools: TOOL_CATALOG.map((t) => ({ name: t.name, title: t.title })),
+  };
+}
+
+function buildServerCardPayload() {
+  return {
+    $schema:
+      "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    serverInfo: {
+      name: SERVER_NAME,
+      title: "MyHandReading Palmistry MCP",
+      version: SERVER_VERSION,
+      description:
+        "Free Palmistry (Chiromancy) MCP server & Agent Skills for hand shapes, major palm lines, mounts, rare marks, and compatibility.",
+      website: WEBSITE_URL,
+      homepage: HOMEPAGE_URL,
+      repository: REPOSITORY_URL,
+    },
+    transport: {
+      type: "streamable-http",
+      endpoint: "/mcp",
+      url: `${PUBLIC_BASE_URL}/mcp`,
+    },
+    authentication: {
+      required: false,
+    },
+    capabilities: {
+      tools: true,
+      resources: true,
+      prompts: true,
+    },
+    tools: TOOL_CATALOG.map((t) => ({
+      name: t.name,
+      title: t.title,
+      description: t.description,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+      },
+    })),
+  };
+}
 
 export interface HttpServerOptions {
   host?: string;
@@ -146,6 +238,17 @@ export async function startHttpServer(
       return;
     }
 
+    if (urlPath === "/" && method === "GET") {
+      writeJson(res, 200, buildDiscoveryPayload());
+      return;
+    }
+
+    if (urlPath === "/.well-known/mcp/server-card.json" && method === "GET") {
+      res.setHeader("Cache-Control", "public, max-age=3600");
+      writeJson(res, 200, buildServerCardPayload());
+      return;
+    }
+
     if (urlPath === "/health" && method === "GET") {
       writeJson(res, 200, {
         status: "ok",
@@ -251,7 +354,7 @@ export async function startHttpServer(
 
     writeJson(res, 404, {
       error: "Not Found",
-      endpoints: ["/health", "/mcp"],
+      endpoints: ["/", "/.well-known/mcp/server-card.json", "/health", "/mcp"],
     });
   });
 

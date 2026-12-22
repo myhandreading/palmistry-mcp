@@ -284,6 +284,27 @@ describe("Streamable HTTP transport end-to-end", () => {
     });
   });
 
+  it("serves discovery metadata at GET / and server-card at GET /.well-known/mcp/server-card.json", async () => {
+    const rootRes = await fetch(`${baseUrl}/`);
+    expect(rootRes.status).toBe(200);
+    const rootJson = await rootRes.json();
+    expect(rootJson.name).toBe("@myhandreading/palmistry-mcp");
+    expect(rootJson.website).toBe(MYHANDREADING_URLS.home);
+    expect(rootJson.homepage).toBe(MYHANDREADING_URLS.scanner);
+    expect(rootJson.repository).toBe("https://github.com/myhandreading/palmistry-mcp");
+    expect(rootJson.tools).toHaveLength(4);
+
+    const cardRes = await fetch(`${baseUrl}/.well-known/mcp/server-card.json`);
+    expect(cardRes.status).toBe(200);
+    const cardJson = await cardRes.json();
+    expect(cardJson.serverInfo.homepage).toBe(MYHANDREADING_URLS.scanner);
+    expect(cardJson.serverInfo.website).toBe(MYHANDREADING_URLS.home);
+    expect(cardJson.serverInfo.repository).toBe(
+      "https://github.com/myhandreading/palmistry-mcp"
+    );
+    expect(cardJson.tools).toHaveLength(4);
+  });
+
   it("supports CORS preflight and rejects GET /mcp in stateless mode", async () => {
     const optRes = await fetch(`${baseUrl}/mcp`, { method: "OPTIONS" });
     expect(optRes.status).toBe(204);
