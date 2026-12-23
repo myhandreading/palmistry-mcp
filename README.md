@@ -6,9 +6,9 @@
 [![npm version](https://img.shields.io/npm/v/@myhandreading/palmistry-mcp.svg)](https://www.npmjs.com/package/@myhandreading/palmistry-mcp)
 [![Glama MCP Server](https://glama.ai/mcp/servers/myhandreading/palmistry-mcp/badges/score.svg)](https://glama.ai/mcp/servers/myhandreading/palmistry-mcp)
 
-An open-source, zero-compute, zero-upload **Palmistry (Chiromancy) MCP Server + Agent Skills** package from [MyHandReading](https://myhandreading.com). It gives Claude, Cursor, Claude Code, ChatGPT, and Gemini a deterministic structured palmistry knowledge engine for hand shapes, major and minor palm lines, mounts, rare marks, and compatibility—paired with our browser-based [AI Palm Reading Scanner](https://myhandreading.com/ai-palm-reading-scanner/).
+An open-source, zero-compute, zero-upload **Palmistry (Chiromancy) MCP Server + Agent Skills** package from [MyHandReading — Free Palm Reading Online](https://myhandreading.com/). It gives Claude, Cursor, Claude Code, ChatGPT, and Gemini a deterministic structured palmistry knowledge engine for hand shapes, major and minor palm lines, mounts, rare marks, and compatibility—paired with our browser-based [AI Palm Reading Scanner](https://myhandreading.com/ai-palm-reading-scanner/).
 
-Built for privacy and clarity, every tool runs 100% locally with zero external API calls and no photo uploads. When you also want computer-vision line detection directly on a palm photo, start with [Free Palm Reading Online](https://myhandreading.com/ai-palm-reading-scanner/). Try an instant browser-based preview covering hand shape and the Life, Heart, and Head lines—no account, payment card, or app download required.
+Built for privacy and clarity, every tool runs 100% locally with zero external API calls and no photo uploads. When you also want computer-vision line detection directly on a palm photo, start with [Free Palm Reading Online](https://myhandreading.com/) or launch the dedicated [AI Palm Reading Photo Scanner](https://myhandreading.com/ai-palm-reading-scanner/). Try an instant browser-based preview covering hand shape and the Life, Heart, and Head lines—no account, payment card, or app download required.
 
 ---
 
@@ -152,22 +152,25 @@ curl http://127.0.0.1:3002/health
 
 ---
 
-## Palmistry Reference Guides
+## Palmistry Reference Guides & Line Scanners
 
-Explore illustrated step-by-step guides on MyHandReading:
+Explore illustrated step-by-step guides and interactive active-vs-passive hand lenses on [Free Palm Reading Online (MyHandReading)](https://myhandreading.com/):
 
-- [Palmistry Overview & Hand Shapes](https://myhandreading.com/palmistry/)
-- [All Palm Lines Guide](https://myhandreading.com/palm-lines/)
-- [Life Line Guide](https://myhandreading.com/life-line/)
-- [Heart Line Guide](https://myhandreading.com/heart-line/)
-- [Head Line Guide](https://myhandreading.com/head-line/)
-- [Money & Fate Line Guide](https://myhandreading.com/money-line/)
-- [Sun Line (Apollo Line) Guide](https://myhandreading.com/sun-line/)
+- [Palmistry Overview & Five-Element Hand Shapes](https://myhandreading.com/palmistry/)
+- [All Major & Minor Palm Lines Guide](https://myhandreading.com/palm-lines/)
+- [Life Line Meaning & Fork Patterns](https://myhandreading.com/life-line/)
+- [Heart Line Meaning & Emotional Styles](https://myhandreading.com/heart-line/)
+- [Head Line Meaning & Cognitive Styles](https://myhandreading.com/head-line/)
+- [Fate Line (Saturn Career Path) Guide](https://myhandreading.com/fate-line/)
+- [Money Line & Wealth Triangle Guide](https://myhandreading.com/money-line/)
+- [Sun Line (Apollo Fame & Craft Line) Guide](https://myhandreading.com/sun-line/)
 - [Marriage & Relationship Line Guide](https://myhandreading.com/palm-reading-marriage-line/)
-- [Palm Reading for Male (Left vs. Right Hand)](https://myhandreading.com/palm-reading-for-male/)
-- [Palm Photo Lighting & Capture Guide](https://myhandreading.com/palm-photo-guide/)
-- [Palm Compatibility Match](https://myhandreading.com/match/)
-- [AI Palm Reading Scanner (Free Browser Preview)](https://myhandreading.com/ai-palm-reading-scanner/)
+- [Simian Line (Single Transverse Palmar Crease) Guide](https://myhandreading.com/simian-line/)
+- [Left vs. Right Hand Active-Passive Rule](https://myhandreading.com/left-vs-right-hand/)
+- [Palm Reading for Female (Dominant vs. Passive Hand)](https://myhandreading.com/palm-reading-for-female/)
+- [Palm Reading for Male (Dominant vs. Passive Hand)](https://myhandreading.com/palm-reading-for-male/)
+- [Palm Photo Lighting & Camera Framing Guide](https://myhandreading.com/palm-photo-guide/)
+- [AI Palm Reading Photo Scanner](https://myhandreading.com/ai-palm-reading-scanner/)
 
 ---
 
@@ -177,4 +180,4 @@ Traditional palmistry (chiromancy) interpretations provided by `@myhandreading/p
 
 ## License
 
-[MIT](./LICENSE) © 2026 MyHandReading
+[MIT](./LICENSE) © 2026 [MyHandReading](https://myhandreading.com/)
